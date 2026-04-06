@@ -1,5 +1,7 @@
 # Kudos System Specification
 
+**Repository:** https://github.com/evga85/kudos-system
+
 ## 1. Overview
 
 The Kudos System is an internal web application that enables employees to publicly recognise colleagues with short messages of appreciation. Administrators can moderate content to keep the public feed appropriate. The system is designed as a lightweight, server-rendered application suitable for deployment on an internal network.
