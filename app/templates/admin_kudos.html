@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Moderation · Kudos{% endblock %}
+
+{% block content %}
+<section class="panel wide">
+  <h1>Moderate Kudos</h1>
+  <p>Hide, restore, or soft-delete kudos messages that are spam, duplicates, or inappropriate for the public feed.</p>
+
+  {% if kudos_items %}
+  <div class="admin-list">
+    {% for kudos in kudos_items %}
+    <article class="admin-card">
+      <div>
+        <p class="message">{{ kudos.message }}</p>
+        <p class="meta">
+          {{ kudos.giver.name }} recognised {{ kudos.receiver.name }} ·
+          visible={{ kudos.is_visible }} · deleted={{ kudos.is_deleted }}
+        </p>
+        {% if kudos.reason_for_moderation %}
+        <p class="meta">Moderation note: {{ kudos.reason_for_moderation }}</p>
+        {% endif %}
+      </div>
+      <div class="actions">
+        <form method="post" action="/admin/kudos/{{ kudos.id }}/hide">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+          <input type="text" name="reason" placeholder="Reason">
+          <button type="submit" class="button secondary">Hide</button>
+        </form>
+        <form method="post" action="/admin/kudos/{{ kudos.id }}/unhide">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+          <button type="submit" class="button secondary">Unhide</button>
+        </form>
+        <form method="post" action="/admin/kudos/{{ kudos.id }}/delete">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+          <input type="text" name="reason" placeholder="Reason">
+          <button type="submit" class="button danger">Delete</button>
+        </form>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <nav class="pagination" aria-label="Moderation pages">
+    {% if page > 1 %}
+    <a href="/admin/kudos?page={{ page - 1 }}">Previous</a>
+    {% endif %}
+    <span>Page {{ page }} of {{ total_pages }}</span>
+    {% if page < total_pages %}
+    <a href="/admin/kudos?page={{ page + 1 }}">Next</a>
+    {% endif %}
+  </nav>
+  {% else %}
+  <p>There are no kudos messages to moderate.</p>
+  {% endif %}
+</section>
+{% endblock %}

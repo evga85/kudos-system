@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Log in · Kudos{% endblock %}
+
+{% block content %}
+<section class="panel narrow">
+  <h1>Choose a demo user</h1>
+  <p>Use a seeded employee or administrator account to review the Kudos workflow.</p>
+  <form method="post" action="/session" class="form">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+    <label for="user_id">Demo user</label>
+    <select id="user_id" name="user_id" required>
+      {% for user in users %}
+      <option value="{{ user.id }}">{{ user.name }} · {{ user.role }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="button">Continue</button>
+  </form>
+</section>
+{% endblock %}

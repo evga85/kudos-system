@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Kudos System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/dashboard">Kudos</a>
+      {% if current_user %}
+      <nav class="nav">
+        <span>{{ current_user.name }} · {{ current_user.role }}</span>
+        <a href="/dashboard">Dashboard</a>
+        {% if current_user.is_admin %}
+        <a href="/admin/kudos">Moderation</a>
+        {% endif %}
+        <form method="post" action="/logout">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+          <button type="submit" class="button secondary">Log out</button>
+        </form>
+      </nav>
+      {% endif %}
+    </header>
+    <main class="page">
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

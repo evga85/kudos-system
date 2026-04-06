@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard · Kudos{% endblock %}
+
+{% block content %}
+<section class="grid">
+  <section class="panel">
+    <h1>Give Kudos</h1>
+    <p>Recognise a colleague with a short message of appreciation.</p>
+
+    {% if error %}
+    <div class="alert error">{{ error }}</div>
+    {% endif %}
+    {% if success %}
+    <div class="alert success">{{ success }}</div>
+    {% endif %}
+
+    <form method="post" action="/kudos" class="form">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+      <label for="receiver_id">Colleague</label>
+      <select id="receiver_id" name="receiver_id" required>
+        {% for colleague in colleagues %}
+        <option value="{{ colleague.id }}" {% if selected_receiver_id == colleague.id %}selected{% endif %}>
+          {{ colleague.name }}
+        </option>
+        {% endfor %}
+      </select>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="6" maxlength="500" required>{{ draft_message }}</textarea>
+      <div class="hint">1-500 characters. Duplicate submissions are blocked for 10 minutes.</div>
+
+      <button type="submit" class="button">Submit Kudos</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Recent Kudos</h2>
+    {% if kudos_feed %}
+      <div class="feed">
+        {% for kudos in kudos_feed %}
+        <article class="kudos-card">
+          <p class="message">{{ kudos.message }}</p>
+          <p class="meta">
+            {{ kudos.giver.name }} recognised {{ kudos.receiver.name }}
+            on {{ kudos.created_at.strftime("%Y-%m-%d %H:%M") }}
+          </p>
+        </article>
+        {% endfor %}
+      </div>
+      <nav class="pagination" aria-label="Kudos feed pages">
+        {% if page > 1 %}
+        <a href="/dashboard?page={{ page - 1 }}">Previous</a>
+        {% endif %}
+        <span>Page {{ page }} of {{ total_pages }}</span>
+        {% if page < total_pages %}
+        <a href="/dashboard?page={{ page + 1 }}">Next</a>
+        {% endif %}
+      </nav>
+    {% else %}
+      <p>No kudos have been shared yet.</p>
+    {% endif %}
+  </section>
+</section>
+{% endblock %}
